@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Roblox Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Gaming Font */
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc; /* Slate 50 */
+        }
+
+        .font-gaming {
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        /* Neon Glow Effects */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(56, 189, 248, 0.4);
+        }
+
+        .roblox-btn {
+            background: linear-gradient(to bottom, #00b06f, #00995e);
+            transition: all 0.2s;
+        }
+        .roblox-btn:hover {
+            background: linear-gradient(to bottom, #00c47c, #00b06f);
+            transform: scale(1.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 5px;
+        }
+
+        /* Mobile Menu Animation */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-900/90 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="scrollToSection('hero')">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-sky-400" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/>
+                    </svg>
+                    <span class="text-xl font-bold tracking-wider text-white">BLOX<span class="text-sky-400">STUDIO</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#games" class="hover:bg-slate-800 px-3 py-2 rounded-md text-sm font-medium transition-colors">Games</a>
+                        <a href="#about" class="hover:bg-slate-800 px-3 py-2 rounded-md text-sm font-medium transition-colors">About Dev</a>
+                        <a href="#contact" class="bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors">Join Discord</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="md:hidden bg-slate-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#games" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Games</a>
+                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#contact" class="text-sky-400 block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative bg-slate-900 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="h-full w-full" width="100%" height="100%" fill="none">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M0 40L40 0H20L0 20M40 40V20L20 40" stroke="white" stroke-width="2"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto py-24 px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl tracking-tight font-extrabold text-white sm:text-5xl md:text-6xl neon-text">
+                <span class="block">Building Worlds on</span>
+                <span class="block text-sky-400">Roblox</span>
+            </h1>
+            <p class="mt-3 max-w-md mx-auto text-base text-gray-400 sm:text-lg md:mt-5 md:text-xl md:max-w-3xl">
+                Welcome to my official portfolio. I create immersive tycoons, obbys, and roleplay games. Play them all for free below!
+            </p>
+            <div class="mt-10 flex justify-center gap-4">
+                <a href="#games" class="px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-sky-600 hover:bg-sky-500 md:py-4 md:text-lg transition-all shadow-lg shadow-sky-900/50">
+                    Explore Games
+                </a>
+                <a href="https://www.roblox.com" target="_blank" class="px-8 py-3 border border-gray-600 text-base font-medium rounded-md text-gray-300 hover:bg-gray-800 md:py-4 md:text-lg transition-all">
+                    My Roblox Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Grid Section -->
+    <section id="games" class="py-16 bg-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-white sm:text-4xl">Featured Games</h2>
+                <p class="mt-4 text-xl text-gray-400">Jump into the action right now.</p>
+            </div>
+
+            <!-- Search/Filter -->
+            <div class="max-w-xl mx-auto mb-10">
+                <div class="relative">
+                    <input type="text" id="game-search" placeholder="Search games..." class="w-full bg-slate-900 border border-slate-700 text-white rounded-full py-3 px-6 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent transition-all">
+                    <div class="absolute right-4 top-3.5 text-gray-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Container -->
+            <div id="games-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Games are injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 items-center">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-white sm:text-4xl">About The Developer</h2>
+                    <p class="mt-4 text-lg text-gray-400">
+                        Hi, I'm <span class="text-sky-400 font-bold">BloxDev</span>! I've been scripting and building on Roblox since 2018. My goal is to create fun, replayable experiences for players of all ages.
+                    </p>
+                    
+                    <dl class="mt-8 space-y-4">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-slate-800 text-sky-400">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <dt class="text-lg leading-6 font-medium text-white">Luau Scripter</dt>
+                                <dd class="text-base text-gray-400">Expert in creating complex game systems.</dd>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-12 w-12 rounded-md bg-slate-800 text-sky-400">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <dt class="text-lg leading-6 font-medium text-white">Map Builder</dt>
+                                <dd class="text-base text-gray-400">Creating detailed, immersive low-poly worlds.</dd>
+                            </div>
+                        </div>
+                    </dl>
+                </div>
+                <div class="mt-10 lg:mt-0 relative">
+                    <!-- Decorative Avatar Area -->
+                    <div class="aspect-w-1 aspect-h-1 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 p-1">
+                        <div class="h-full w-full bg-slate-900 rounded-xl flex items-center justify-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+                            <svg class="h-48 w-48 text-gray-700" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                            </svg>
+                            <span class="absolute bottom-10 font-gaming text-2xl text-sky-400">LVL 99 DEV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-slate-900 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 overflow-hidden sm:px-6 lg:px-8">
+            <div class="flex justify-center space-x-6">
+                <!-- Discord -->
+                <a href="#" class="text-gray-400 hover:text-indigo-400">
+                    <span class="sr-only">Discord</span>
+                    <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                    </svg>
+                </a>
+                
+                <!-- Twitter -->
+                <a href="#" class="text-gray-400 hover:text-sky-400">
+                    <span class="sr-only">Twitter</span>
+                    <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                    </svg>
+                </a>
+            </div>
+            <p class="mt-8 text-center text-base text-gray-400">
+                &copy; 2023 BloxStudio. Not affiliated with Roblox Corporation.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- GAME DATA CONFIGURATION ---
+        // Add your games here! Copy the block inside {} and paste it to add more.
+        const games = [
+            {
+                title: "Mega Tycoon 2",
+                description: "Build your empire from scratch! Featuring over 100 floors, rebirths, and pets.",
+                imageColor: "from-purple-500 to-indigo-600", // Gradient colors
+                icon: "building", // Just a helper for our internal icon logic
+                plays: "1.2M+",
+                rating: "92%",
+                link: "https://www.roblox.com/games/YOUR_GAME_ID_HERE"
+            },
+            {
+                title: "Speed Run Obby",
+                description: "Can you beat the world record? A fast-paced parkour game with 50 stages.",
+                imageColor: "from-pink-500 to-rose-600",
+                icon: "run",
+                plays: "500K+",
+                rating: "88%",
+                link: "https://www.roblox.com/games/YOUR_GAME_ID_HERE"
+            },
+            {
+                title: "Zombie City Defense",
+                description: "Team up with friends to defend the city against waves of zombies.",
+                imageColor: "from-green-500 to-emerald-700",
+                icon: "skull",
+                plays: "2.5M+",
+                rating: "95%",
+                link: "https://www.roblox.com/games/YOUR_GAME_ID_HERE"
+            },
+            {
+                title: "Pet Simulator X Clone",
+                description: "Collect rare pets, trade with others, and explore new fantasy worlds.",
+                imageColor: "from-sky-400 to-blue-600",
+                icon: "pet",
+                plays: "100K+",
+                rating: "90%",
+                link: "https://www.roblox.com/games/YOUR_GAME_ID_HERE"
+            }
+        ];
+
+        // --- RENDER LOGIC ---
+        const container = document.getElementById('games-container');
+        const searchInput = document.getElementById('game-search');
+
+        // Helper to get SVG icon based on type
+        function getIcon(type) {
+            if(type === 'building') return '<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>';
+            if(type === 'run') return '<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>';
+            if(type === 'skull') return '<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" /></svg>';
+            return '<svg class="w-12 h-12 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>';
+        }
+
+        function renderGames(filterText = '') {
+            container.innerHTML = '';
+            
+            const filtered = games.filter(game => 
+                game.title.toLowerCase().includes(filterText.toLowerCase()) || 
+                game.description.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="col-span-full text-center text-gray-500 py-10">No games found matching your search.</div>';
+                return;
+            }
+
+            filtered.forEach(game => {
+                const card = document.createElement('div');
+                card.className = 'game-card bg-slate-700 rounded-xl overflow-hidden shadow-xl border border-slate-600 flex flex-col h-full';
+                
+                card.innerHTML = `
+                    <div class="h-48 bg-gradient-to-br ${game.imageColor} relative flex items-center justify-center overflow-hidden group">
+                        <!-- Icon Pattern Background -->
+                        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+                        <div class="transform group-hover:scale-110 transition-transform duration-500">
+                            ${getIcon(game.icon)}
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900 to-transparent h-16 opacity-60"></div>
+                        
+                        <!-- Badges -->
+                        <div class="absolute top-3 right-3 flex flex-col gap-2">
+                            <span class="px-2 py-1 bg-black/50 backdrop-blur-sm rounded text-xs text-white font-bold border border-white/10 flex items-center gap-1">
+                                <svg class="w-3 h-3 text-green-400" fill="currentColor" viewBox="0 0 20 20"><path d="M2 10.5a1.5 1.5 0 113 0v6a1.5 1.5 0 01-3 0v-6zM6 10.333v5.43a2 2 0 001.106 1.79l.05.025A4 4 0 008.943 18h5.416a2 2 0 001.962-1.608l1.2-6A2 2 0 0015.56 8H12V4a2 2 0 00-2-2 1 1 0 00-1 1v.667a4 4 0 01-.8 2.4L6.8 7.933a4 4 0 00-.8 2.4z" /></svg>
+                                ${game.rating}
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-white leading-tight">${game.title}</h3>
+                        </div>
+                        
+                        <p class="text-gray-400 text-sm mb-6 flex-grow line-clamp-3">
+                            ${game.description}
+                        </p>
+                        
+                        <div class="flex items-center justify-between mt-auto">
+                            <span class="text-xs text-slate-500 font-mono bg-slate-900 px-2 py-1 rounded border border-slate-700">
+                                👥 ${game.plays} Plays
+                            </span>
+                            <a href="${game.link}" target="_blank" class="roblox-btn px-6 py-2 rounded-lg font-bold text-white shadow-lg flex items-center gap-2">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 3.5L20 12L5.5 20.5V3.5Z"/></svg>
+                                PLAY
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- EVENT LISTENERS ---
+        searchInput.addEventListener('input', (e) => {
+            renderGames(e.target.value);
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('open');
+        });
+
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initial Render
+        renderGames();
+    </script>
+</body>
+</html>
